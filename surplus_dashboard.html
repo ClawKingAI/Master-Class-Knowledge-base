@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgia Surplus Leads | Thrift Store Outreach</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #212121;
+            --secondary: #673AB7;
+            --accent: #9E9E9E;
+            --card-bg: #1E1E1E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --border: rgba(103, 58, 183, 0.3);
+            --glow: rgba(103, 58, 183, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, rgba(33,33,33,0.95) 0%, rgba(30,30,30,0.98) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 1rem; }
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #7C4DFF 100%);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 32px var(--glow);
+        }
+        .logo-text h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+        .logo-text span { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; }
+        .header-actions { display: flex; gap: 1rem; }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #7C4DFF 100%);
+            color: white;
+            box-shadow: 0 4px 16px var(--glow);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--glow); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        main { padding: 8rem 2rem 2rem; max-width: 1600px; margin: 0 auto; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), #7C4DFF);
+        }
+        .stat-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, rgba(103,58,183,0.2) 0%, rgba(124,77,255,0.2) 100%);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            margin-bottom: 1rem;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .filters { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-chip:hover, .filter-chip.active { background: var(--secondary); border-color: var(--secondary); }
+        .leads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+        .lead-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .lead-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: var(--secondary);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        .lead-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(103,58,183,0.1) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .lead-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(103,58,183,0.2);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #B39DDB;
+            margin-bottom: 0.75rem;
+        }
+        .lead-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .lead-website {
+            font-size: 0.875rem;
+            color: #7C4DFF;
+            text-decoration: none;
+        }
+        .lead-body { padding: 1.5rem; }
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+        }
+        .contact-icon { opacity: 0.6; font-size: 16px; }
+        .notes {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .leads-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🏪</div>
+            <div class="logo-text">
+                <h1>Georgia Surplus Leads</h1>
+                <span>Thrift Store Outreach</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="exportCSV()">⬇️ Export CSV</button>
+            <button class="btn btn-primary" onclick="runScrape()">🔍 New Scrape</button>
+        </div>
+    </header>
+    <main>
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="total-leads">0</div>
+                <div class="stat-label">Total Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✉️</div>
+                <div class="stat-value" id="with-email">0</div>
+                <div class="stat-label">With Email</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📞</div>
+                <div class="stat-value" id="with-phone">0</div>
+                <div class="stat-label">With Phone</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏢</div>
+                <div class="stat-value" id="businesses">0</div>
+                <div class="stat-label">Businesses</div>
+            </div>
+        </div>
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-chip active" data-filter="all">All</div>
+            <div class="filter-chip" data-filter="liquidation">Liquidation</div>
+            <div class="filter-chip" data-filter="estate">Estate</div>
+            <div class="filter-chip" data-filter="overstock">Overstock</div>
+            <div class="filter-chip" data-filter="warehouse">Warehouse</div>
+        </div>
+        <!-- Leads Grid -->
+        <div class="leads-grid" id="leads-container">
+            <!-- Leads loaded dynamically -->
+        </div>
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-icon">🔍</div>
+            <h3>No leads yet</h3>
+            <p>Run your first scrape to find Georgia surplus donation leads.</p>
+        </div>
+    </main>
+    <footer>
+        <p>Built with Tavily API • Georgia Surplus-Donation Outreach</p>
+    </footer>
+    <script>
+        // Load leads from JSON
+        let leadsData = [];
+        async function loadLeads() {
+            try {
+                const response = await fetch('surplus_leads_latest.json');
+                const data = await response.json();
+                leadsData = data;
+                renderLeads(leadsData);
+                updateStats(leadsData);
+            } catch (e) {
+                document.getElementById('empty-state').style.display = 'block';
+            }
+        }
+        function renderLeads(leads) {
+            const container = document.getElementById('leads-container');
+            const emptyState = document.getElementById('empty-state');
+            if (leads.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+            container.innerHTML = leads.map(lead => `
+                <div class="lead-card" data-type="${lead.surplus_type.toLowerCase()}">
+                    <div class="lead-header">
+                        <div class="lead-type">${lead.surplus_type}</div>
+                        <div class="lead-title">${lead.business_name}</div>
+                        <a href="${lead.website}" class="lead-website" target="_blank">${lead.website}</a>
+                    </div>
+                    <div class="lead-body">
+                        ${lead.phone ? `<div class="contact-row"><span class="contact-icon">📞</span><span>${lead.phone}</span></div>` : ''}
+                        ${lead.email ? `<div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:${lead.email}">${lead.email}</a></div>` : ''}
+                        ${lead.address ? `<div class="contact-row"><span class="contact-icon">📍</span><span>${lead.address}</span></div>` : ''}
+                        <div class="contact-row"><span class="contact-icon">🔗</span><a href="${lead.source_url}" target="_blank">View Source</a></div>
+                        ${lead.notes ? `<div class="notes">${lead.notes}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        function updateStats(leads) {
+            document.getElementById('total-leads').textContent = leads.length;
+            document.getElementById('with-email').textContent = leads.filter(l => l.email).length;
+            document.getElementById('with-phone').textContent = leads.filter(l => l.phone).length;
+            document.getElementById('businesses').textContent = new Set(leads.map(l => l.business_name)).size;
+        }
+        function exportCSV() {
+            window.open('surplus_leads_latest.csv', '_blank');
+        }
+        function runScrape() {
+            alert('Run: python3 surplus_scraper.py in terminal');
+        }
+        // Filter chips
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                const filter = chip.dataset.filter;
+                if (filter === 'all') {
+                    renderLeads(leadsData);
+                } else {
+                    renderLeads(leadsData.filter(l => l.surplus_type.toLowerCase().includes(filter)));
+                }
+            });
+        });
+        loadLeads();
+    </script>
+</body>
+</html>
