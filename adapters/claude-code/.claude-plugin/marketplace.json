@@ -1,0 +1,13 @@
+{
+  "name": "master-class-knowledge-base-marketplace",
+  "owner": {
+    "name": "ClawKingAI"
+  },
+  "plugins": [
+    {
+      "name": "master-class-knowledge-base",
+      "source": "./",
+      "description": "Knowledge Base"
+    }
+  ]
+}
