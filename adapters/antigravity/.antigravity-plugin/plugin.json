@@ -1,0 +1,6 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "master-class-knowledge-base",
+  "description": "Knowledge Base",
+  "repository": "https://github.com/ClawKingAI/Master-Class-Knowledge-base"
+}
